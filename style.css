@@ -1,85 +1,75 @@
 * {
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
+    list-style: none;
 }
 
 body {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #1E1F26;
+    background: #2b2b2b;
     font-family: "Segoe UI", Arial, sans-serif;
 }
 
+/* Calculator body */
 .calculator {
-    width: 330px;
-    padding: 22px;
-    background: #2b2d38;
+    width: 100%;
+    max-width: 340px;
+    background: #3a3a3a;
     border-radius: 20px;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.55);
 }
 
+/* Display */
 #display {
-    width: 100%;
     height: 70px;
-    margin-bottom: 25px;
-    padding: 0 15px;
-    background: #14151a;
+    background: #1f1f1f;
     color: #fff;
     border: none;
     border-radius: 10px;
-    font-size: 2.0rem;
-    text-align: right;
-    outline: none;
+    font-size: 2rem;
+    box-shadow: none;
 }
 
-.buttons {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
+#display:focus {
+    box-shadow: none;
 }
 
-button {
+/* Base button style (with Bootstrap button variables) */
+.calc-btn {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #4d4d4d;
+    --bs-btn-border-color: transparent;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #666666;
+    --bs-btn-hover-border-color: transparent;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #757575;
+    --bs-btn-active-border-color: transparent;
     height: 64px;
-    border: none;
     border-radius: 12px;
-    background: #3a3d4d;
-    color: #fff;
     font-size: 1.3rem;
-    cursor: pointer;
-    transition: background 0.15s, transform 0.1s;
+    transition: background-color 0.15s, transform 0.1s;
 }
 
-button:hover {
-    background: #4a4e63;
-}
-
-button:active {
+.calc-btn:active {
     transform: scale(0.95);
 }
 
-/* Operators */
-button[data-operator] {
-    background: #ff9f1c;
-}
-button[data-operator]:hover {
-    background: #ffb347;
+/* Clear / utility buttons */
+.btn-util {
+    --bs-btn-bg: #6b6b6b;
+    --bs-btn-hover-bg: #808080;
+    --bs-btn-active-bg: #8c8c8c;
 }
 
-/* Clear / utility buttons */
-button[data-action="percent"],
-button[data-action="clear-entry"],
-button[data-action="clear"],
-button[data-action="backspace"] {
-    background: #5c6074;
+/* Operators */
+.btn-op {
+    --bs-btn-bg: #ff9f1c;
+    --bs-btn-hover-bg: #ffb347;
+    --bs-btn-active-bg: #ffc069;
 }
 
 /* Equals */
-button[data-action="equals"] {
-    background: #2ec4b6;
-}
-button[data-action="equals"]:hover {
-    background: #4fd8cb;
+.btn-equals {
+    --bs-btn-bg: #2ec4b6;
+    --bs-btn-hover-bg: #4fd8cb;
+    --bs-btn-active-bg: #6fe0d5;
 }

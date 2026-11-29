@@ -1,46 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calculator</title>
+    <link rel="shortcut icon" href="images/icon/calculator-icon.jpg" type="image/jpeg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     <link rel="stylesheet" href="style.css">
-    <link rel="shortcut icon" href="/images/icon/calculator-icon.jpg" type="image/x-icon">
 </head>
-<body>
+<body class="d-flex justify-content-center align-items-center min-vh-100">
 
-    <div class="calculator">
-        <input type="text" id="display" placeholder="0" readonly>
+    <main class="calculator card border-0 shadow-lg p-3">
+        <input type="text" id="display" class="form-control form-control-lg text-end mb-3" placeholder="0" readonly aria-label="Calculator display">
 
         <!-- buttons -->
-        <div class="buttons">
-            <button type="button" data-action="percent">%</button>
-            <button type="button" data-action="clear-entry">CE</button>
-            <button type="button" data-action="clear">C</button>
-            <button type="button" data-action="backspace">&larr;</button>
+        <div class="buttons row g-2">
+            <div class="col-3"><button type="button" class="btn calc-btn btn-util w-100" data-action="percent">%</button></div>
+            <div class="col-3"><button type="button" class="btn calc-btn btn-util w-100" data-action="clear-entry">CE</button></div>
+            <div class="col-3"><button type="button" class="btn calc-btn btn-util w-100" data-action="clear">C</button></div>
+            <div class="col-3"><button type="button" class="btn calc-btn btn-util w-100" data-action="backspace">&larr;</button></div>
 
-            <button type="button" data-number="7">7</button>
-            <button type="button" data-number="8">8</button>
-            <button type="button" data-number="9">9</button>
-            <button type="button" data-operator="/">÷</button>
+            <div class="col-3"><button type="button" class="btn calc-btn w-100" data-number="7">7</button></div>
+            <div class="col-3"><button type="button" class="btn calc-btn w-100" data-number="8">8</button></div>
+            <div class="col-3"><button type="button" class="btn calc-btn w-100" data-number="9">9</button></div>
+            <div class="col-3"><button type="button" class="btn calc-btn btn-op w-100" data-operator="/">÷</button></div>
 
-            <button type="button" data-number="4">4</button>
-            <button type="button" data-number="5">5</button>
-            <button type="button" data-number="6">6</button>
-            <button type="button" data-operator="*">×</button>
+            <div class="col-3"><button type="button" class="btn calc-btn w-100" data-number="4">4</button></div>
+            <div class="col-3"><button type="button" class="btn calc-btn w-100" data-number="5">5</button></div>
+            <div class="col-3"><button type="button" class="btn calc-btn w-100" data-number="6">6</button></div>
+            <div class="col-3"><button type="button" class="btn calc-btn btn-op w-100" data-operator="*">×</button></div>
 
-            <button type="button" data-number="1">1</button>
-            <button type="button" data-number="2">2</button>
-            <button type="button" data-number="3">3</button>
-            <button type="button" data-operator="-">−</button>
+            <div class="col-3"><button type="button" class="btn calc-btn w-100" data-number="1">1</button></div>
+            <div class="col-3"><button type="button" class="btn calc-btn w-100" data-number="2">2</button></div>
+            <div class="col-3"><button type="button" class="btn calc-btn w-100" data-number="3">3</button></div>
+            <div class="col-3"><button type="button" class="btn calc-btn btn-op w-100" data-operator="-">−</button></div>
 
-            <button type="button" data-number="0">0</button>
-            <button type="button" data-action="decimal">.</button>
-            <button type="button" data-operator="+">+</button>
-            <button type="button" data-action="equals">=</button>
+            <div class="col-3"><button type="button" class="btn calc-btn w-100" data-number="0">0</button></div>
+            <div class="col-3"><button type="button" class="btn calc-btn w-100" data-action="decimal">.</button></div>
+            <div class="col-3"><button type="button" class="btn calc-btn btn-op w-100" data-operator="+">+</button></div>
+            <div class="col-3"><button type="button" class="btn calc-btn btn-equals w-100" data-action="equals">=</button></div>
         </div>
-    </div>
+    </main>
 
+    <!-- script -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-" crossorigin="anonymous"></script>
     <script src="script.js"></script>
 
 </body>

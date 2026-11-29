@@ -54,7 +54,6 @@ function calculate() {
             result = a / b;
             break;
     }
-    // Iwas floating point errors (hal. 0.1 + 0.2)
     current = String(parseFloat(result.toFixed(10)));
 }
 
@@ -84,7 +83,7 @@ function equals() {
 
 function percent() {
     if (current === "Error") return;
-    current = String(parseFloat(current) / 100);
+    current = String(parseFloat((parseFloat(current) / 100).toFixed(10)));
 }
 
 function backspace() {
@@ -124,7 +123,10 @@ buttons.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
     if (e.key >= "0" && e.key <= "9") inputNumber(e.key);
     else if (e.key === ".") inputDecimal();
-    else if (["+", "-", "*", "/"].includes(e.key)) inputOperator(e.key);
+    else if (["+", "-", "*", "/"].includes(e.key)) {
+        e.preventDefault();
+        inputOperator(e.key);
+    }
     else if (e.key === "Enter" || e.key === "=") { e.preventDefault(); equals(); }
     else if (e.key === "Backspace") backspace();
     else if (e.key === "Escape") clearAll();
