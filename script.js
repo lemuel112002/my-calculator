@@ -90,6 +90,7 @@ function backspace() {
     if (resetNext || current === "Error") return;
     current = current.length > 1 ? current.slice(0, -1) : "0";
     if (current === "-") current = "0";
+    console.log("backspace called", { current, resetNext });
 }
 
 function clearEntry() {
